@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --bg: #f5f2ed;
+      --ink: #1a1814;
+      --muted: #8a857c;
+      --line: #d8d3cc;
+    }
+ 
+    html, body {
+      height: 100%;
+    }
+ 
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Mono', monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+ 
+    .card {
+      text-align: center;
+      padding: 0 1.5rem;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+ 
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+ 
+    /* ── Avatar ── */
+    .avatar-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--line);
+    }
+ 
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+ 
+    /* ── Name ── */
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      font-size: clamp(1.6rem, 5vw, 2rem);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.55rem;
+    }
+ 
+    /* ── Bio ── */
+    p.bio {
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      line-height: 1.7;
+      max-width: 22ch;
+      margin: 0 auto 2rem;
+    }
+ 
+    /* ── Divider ── */
+    .divider {
+      width: 32px;
+      height: 1px;
+      background: var(--line);
+      margin: 0 auto 2rem;
+    }
+ 
+    /* ── Links ── */
+    .links {
+      display: flex;
+      gap: 1.4rem;
+      justify-content: center;
+      align-items: center;
+    }
+ 
+    .links a {
+      color: var(--muted);
+      transition: color 0.2s, transform 0.2s;
+      display: flex;
+      align-items: center;
+    }
+ 
+    .links a:hover {
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+ 
+    .links a svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+ 
+    <!-- ① プロフィール画像 → src を差し替えてください -->
+    <div class="avatar-wrap">
+      <img src="avatar.jpg" alt="プロフィール画像">
+    </div>
+ 
+    <!-- ② 名前 → 差し替えてください -->
+    <h1>Your Name</h1>
+ 
+    <!-- ③ 一言自己紹介 → 差し替えてください -->
+    <p class="bio">Designer & Developer<br>based in Hokkaido, Japan.</p>
+ 
+    <div class="divider"></div>
+ 
+    <!-- ④ 各リンク → href を差し替えてください。不要なものは行ごと削除 -->
+    <nav class="links">
+ 
+      <!-- メール -->
+      <a href="mailto:you@example.com" title="Email" aria-label="Email">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+      </a>
+ 
+      <!-- GitHub -->
+      <a href="https://github.com/yourname" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+      </a>
+ 
+      <!-- X (Twitter) -->
+      <a href="https://x.com/yourname" target="_blank" rel="noopener" title="X" aria-label="X">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+        </svg>
+      </a>
+ 
+    </nav>
+  </div>
+</body>
+</html>
